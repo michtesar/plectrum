@@ -3,7 +3,7 @@
 ## Project
 - **plectrum**: open-source (AGPL-3.0-or-later) Guitar Pro player for macOS (Electron + TypeScript + alphaTab). Editor is a later, separate feature.
 - Language: code, specs, commits and issues in English.
-- Current spec: `docs/specs/1-plectrum.md` (Gate 1 approved; Gate 2 pending). No production code before Gate 2 is approved.
+- Current spec: `docs/specs/1-plectrum.md` (Gate 2 approved; PR #2 in review for Gate 3).
 
 ## Source of Truth
 - Approved specifications live in `docs/specs/<issue-id>-<slug>.md`.

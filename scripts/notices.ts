@@ -6,6 +6,8 @@ interface LockfilePackage {
   license?: string;
   dev?: boolean;
   optional?: boolean;
+  dependencies?: Record<string, string>;
+  optionalDependencies?: Record<string, string>;
 }
 
 interface LockfileV3 {
@@ -45,36 +47,73 @@ function isCompatibleLicense(licenseExpr: string): boolean {
   return false;
 }
 
+function resolvePackageKey(
+  pkgs: Record<string, LockfilePackage>,
+  parentKey: string,
+  depName: string,
+): string | null {
+  let cursor = parentKey;
+  while (cursor.length > 0) {
+    const nested = `${cursor}/node_modules/${depName}`;
+    if (pkgs[nested]) return nested;
+    const idx = cursor.lastIndexOf('/node_modules/');
+    cursor = idx >= 0 ? cursor.slice(0, idx) : '';
+  }
+  const topLevel = `node_modules/${depName}`;
+  return pkgs[topLevel] ? topLevel : null;
+}
+
+function readPackageLicense(pkgKey: string, meta: LockfilePackage): string {
+  if (meta.license) return meta.license;
+  const pkgJsonPath = path.join(ROOT_DIR, pkgKey, 'package.json');
+  if (fs.existsSync(pkgJsonPath)) {
+    const pkgJson = JSON.parse(fs.readFileSync(pkgJsonPath, 'utf8')) as {
+      license?: string | { type?: string };
+    };
+    return typeof pkgJson.license === 'string'
+      ? pkgJson.license
+      : (pkgJson.license?.type ?? 'UNKNOWN');
+  }
+  return 'UNKNOWN';
+}
+
 function collectRuntimeDependencies(): Array<{ name: string; version: string; license: string }> {
-  const raw = fs.readFileSync(LOCKFILE_PATH, 'utf8');
-  const lock = JSON.parse(raw) as LockfileV3;
+  const lock = JSON.parse(fs.readFileSync(LOCKFILE_PATH, 'utf8')) as LockfileV3;
   const pkgs = lock.packages ?? {};
+  const rootPkg = pkgs[''];
+  const rootDeps = Object.keys(rootPkg?.dependencies ?? {});
+
+  const visitedKeys = new Set<string>();
+  const queue: Array<{ parentKey: string; depName: string }> = rootDeps.map((depName) => ({
+    parentKey: '',
+    depName,
+  }));
+
   const map = new Map<string, { name: string; version: string; license: string }>();
 
-  for (const [pkgPath, meta] of Object.entries(pkgs)) {
-    if (!pkgPath.startsWith('node_modules/')) continue;
-    if (meta.dev) continue;
-    const name = pkgPath.replace(/^.*node_modules\//, '');
+  while (queue.length > 0) {
+    const next = queue.shift();
+    if (!next) break;
+    const pkgKey = resolvePackageKey(pkgs, next.parentKey, next.depName);
+    if (!pkgKey || visitedKeys.has(pkgKey)) continue;
+    visitedKeys.add(pkgKey);
+
+    const meta = pkgs[pkgKey];
+    if (!meta) continue;
+
+    const name = pkgKey.replace(/^.*node_modules\//, '');
     const version = meta.version ?? 'unknown';
-    let license = meta.license;
-    if (!license) {
-      const pkgJsonPath = path.join(ROOT_DIR, pkgPath, 'package.json');
-      if (fs.existsSync(pkgJsonPath)) {
-        const pkgJson = JSON.parse(fs.readFileSync(pkgJsonPath, 'utf8')) as {
-          license?: string | { type?: string };
-        };
-        license =
-          typeof pkgJson.license === 'string'
-            ? pkgJson.license
-            : (pkgJson.license?.type ?? 'UNKNOWN');
-      } else {
-        license = 'UNKNOWN';
-      }
+    const license = readPackageLicense(pkgKey, meta);
+    const dedupeKey = `${name}@${version}`;
+    if (!map.has(dedupeKey)) {
+      map.set(dedupeKey, { name, version, license });
     }
 
-    const key = `${name}@${version}`;
-    if (!map.has(key)) {
-      map.set(key, { name, version, license });
+    for (const childDep of Object.keys(meta.dependencies ?? {})) {
+      queue.push({ parentKey: pkgKey, depName: childDep });
+    }
+    for (const optDep of Object.keys(meta.optionalDependencies ?? {})) {
+      queue.push({ parentKey: pkgKey, depName: optDep });
     }
   }
 
@@ -100,7 +139,7 @@ function generateNoticesMarkdown(
     '| SONiVOX EAS Fallback SoundFont (`resources/fallback.sf2`) | 2.10 (bundled via alphaTab) | Apache-2.0 | Copyright (c) 2004-2006 Sonic Network Inc. (Android Open Source Project external/sonivox) |',
     '| Bravura Music Font (`Bravura.woff2`, `Bravura.woff`, `Bravura.otf`) | bundled via alphaTab | OFL-1.1 | Steinberg Media Technologies GmbH (SIL Open Font License 1.1) |',
     '',
-    '## Production npm Dependencies',
+    '## Shipped Runtime npm Dependencies',
     '',
     '| Package | Version | License |',
     '|---|---|---|',
@@ -162,14 +201,14 @@ function main(): void {
       process.exit(1);
     }
     console.log(
-      `THIRD_PARTY_NOTICES.md is up to date (${deps.length} runtime dependencies verified AGPL-compatible).`,
+      `THIRD_PARTY_NOTICES.md is up to date (${deps.length} shipped runtime dependencies verified AGPL-compatible).`,
     );
     return;
   }
 
   fs.writeFileSync(OUTPUT_PATH, generated, 'utf8');
   console.log(
-    `Generated THIRD_PARTY_NOTICES.md (${deps.length} runtime dependencies verified AGPL-compatible).`,
+    `Generated THIRD_PARTY_NOTICES.md (${deps.length} shipped runtime dependencies verified AGPL-compatible).`,
   );
 }
 

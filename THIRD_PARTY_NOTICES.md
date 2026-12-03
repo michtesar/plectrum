@@ -12,64 +12,14 @@ plectrum is licensed under **GNU AGPL-3.0-or-later** (see `LICENSE`).
 | SONiVOX EAS Fallback SoundFont (`resources/fallback.sf2`) | 2.10 (bundled via alphaTab) | Apache-2.0 | Copyright (c) 2004-2006 Sonic Network Inc. (Android Open Source Project external/sonivox) |
 | Bravura Music Font (`Bravura.woff2`, `Bravura.woff`, `Bravura.otf`) | bundled via alphaTab | OFL-1.1 | Steinberg Media Technologies GmbH (SIL Open Font License 1.1) |
 
-## Production npm Dependencies
+## Shipped Runtime npm Dependencies
 
 | Package | Version | License |
 |---|---|---|
 | `@coderline/alphatab` | 1.9.0 | MPL-2.0 |
-| `@coderline/alphatab-vite` | 1.9.0 | MPL-2.0 |
-| `@jridgewell/sourcemap-codec` | 1.6.0 | MIT |
-| `@oxc-project/types` | 0.160.0 | MIT |
-| `@rolldown/binding-android-arm-eabi` | 1.3.4 | MIT |
-| `@rolldown/binding-android-arm64` | 1.3.4 | MIT |
-| `@rolldown/binding-darwin-arm64` | 1.3.4 | MIT |
-| `@rolldown/binding-darwin-x64` | 1.3.4 | MIT |
-| `@rolldown/binding-freebsd-x64` | 1.3.4 | MIT |
-| `@rolldown/binding-linux-arm-gnueabihf` | 1.3.4 | MIT |
-| `@rolldown/binding-linux-arm64-gnu` | 1.3.4 | MIT |
-| `@rolldown/binding-linux-arm64-musl` | 1.3.4 | MIT |
-| `@rolldown/binding-linux-ppc64-gnu` | 1.3.4 | MIT |
-| `@rolldown/binding-linux-s390x-gnu` | 1.3.4 | MIT |
-| `@rolldown/binding-linux-x64-gnu` | 1.3.4 | MIT |
-| `@rolldown/binding-linux-x64-musl` | 1.3.4 | MIT |
-| `@rolldown/binding-openharmony-arm64` | 1.3.4 | MIT |
-| `@rolldown/binding-wasm32-wasi` | 1.3.4 | MIT |
-| `@rolldown/binding-win32-arm64-msvc` | 1.3.4 | MIT |
-| `@rolldown/binding-win32-x64-msvc` | 1.3.4 | MIT |
-| `@rolldown/pluginutils` | 1.1.1 | MIT |
-| `@types/node` | 26.6.11 | MIT |
-| `@types/react` | 19.3.3 | MIT |
-| `csstype` | 3.2.4 | MIT |
-| `detect-libc` | 2.1.2 | Apache-2.0 |
-| `fdir` | 6.5.0 | MIT |
-| `fsevents` | 2.3.3 | MIT |
-| `jiti` | 2.7.0 | MIT |
-| `lightningcss` | 1.33.0 | MPL-2.0 |
-| `lightningcss-android-arm64` | 1.33.0 | MPL-2.0 |
-| `lightningcss-darwin-arm64` | 1.33.0 | MPL-2.0 |
-| `lightningcss-darwin-x64` | 1.33.0 | MPL-2.0 |
-| `lightningcss-freebsd-x64` | 1.33.0 | MPL-2.0 |
-| `lightningcss-linux-arm-gnueabihf` | 1.33.0 | MPL-2.0 |
-| `lightningcss-linux-arm64-gnu` | 1.33.0 | MPL-2.0 |
-| `lightningcss-linux-arm64-musl` | 1.33.0 | MPL-2.0 |
-| `lightningcss-linux-x64-gnu` | 1.33.0 | MPL-2.0 |
-| `lightningcss-linux-x64-musl` | 1.33.0 | MPL-2.0 |
-| `lightningcss-win32-arm64-msvc` | 1.33.0 | MPL-2.0 |
-| `lightningcss-win32-x64-msvc` | 1.33.0 | MPL-2.0 |
-| `magic-string` | 1.4.5 | MIT |
-| `nanoid` | 3.3.20 | MIT |
-| `napi-windows-process-start-time` | 0.1.0 | MIT |
-| `picocolors` | 1.1.1 | ISC |
-| `picomatch` | 4.0.7 | MIT |
-| `postcss` | 8.5.34 | MIT |
 | `react` | 19.3.1 | MIT |
 | `react-dom` | 19.3.1 | MIT |
-| `rolldown` | 1.3.4 | MIT |
 | `scheduler` | 0.28.0 | MIT |
-| `source-map-js` | 1.3.0 | BSD-3-Clause |
-| `tinyglobby` | 0.2.17 | MIT |
-| `undici-types` | 8.9.0 | MIT |
-| `vite` | 8.4.1 | MIT |
 | `zod` | 4.6.7 | MIT |
 | `zustand` | 5.1.0 | MIT |
 
