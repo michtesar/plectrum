@@ -1,0 +1,58 @@
+{
+  "name": "plectrum",
+  "version": "0.1.0",
+  "description": "Open-source Guitar Pro player for macOS built with Electron, TypeScript, and alphaTab",
+  "license": "AGPL-3.0-or-later",
+  "author": "Michael Tesař",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/michtesar/plectrum.git"
+  },
+  "homepage": "https://github.com/michtesar/plectrum",
+  "main": "./out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format:check": "prettier --check .",
+    "format": "prettier --write .",
+    "test:unit": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "fixtures": "node scripts/fixtures.ts",
+    "notices": "node scripts/notices.ts",
+    "notices:check": "node scripts/notices.ts --check",
+    "dist": "npm run build && electron-builder --mac dmg --arm64"
+  },
+  "dependencies": {
+    "@coderline/alphatab": "1.9.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7",
+    "zustand": "5.1.0"
+  },
+  "devDependencies": {
+    "@coderline/alphatab-vite": "1.9.0",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.65.2",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "electron": "45.6.1",
+    "electron-builder": "26.18.0",
+    "electron-vite": "6.0.0",
+    "eslint": "10.16.0",
+    "eslint-config-prettier": "10.1.9",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.15.0",
+    "prettier": "3.10.2",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vite": "8.4.1",
+    "vitest": "5.1.2"
+  }
+}

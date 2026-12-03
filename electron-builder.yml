@@ -1,0 +1,45 @@
+appId: com.michtesar.plectrum
+productName: plectrum
+copyright: Copyright © 2026 Michael Tesař (AGPL-3.0-or-later)
+directories:
+  buildResources: build
+  output: release
+files:
+  - out/**/*
+  - package.json
+extraResources:
+  - from: resources/fallback.sf2
+    to: fallback.sf2
+  - from: LICENSE
+    to: LICENSE
+  - from: THIRD_PARTY_NOTICES.md
+    to: THIRD_PARTY_NOTICES.md
+mac:
+  category: public.app-category.music
+  target:
+    - target: dmg
+      arch:
+        - arm64
+  identity: null
+  hardenedRuntime: false
+  gatekeeperAssess: false
+  minimumSystemVersion: "14.0"
+  fileAssociations:
+    - ext: gp3
+      name: Guitar Pro 3 Tablature
+      role: Viewer
+    - ext: gp4
+      name: Guitar Pro 4 Tablature
+      role: Viewer
+    - ext: gp5
+      name: Guitar Pro 5 Tablature
+      role: Viewer
+    - ext: gpx
+      name: Guitar Pro 6 Tablature
+      role: Viewer
+    - ext: gp
+      name: Guitar Pro Tablature
+      role: Viewer
+dmg:
+  artifactName: plectrum-${version}-arm64.${ext}
+  title: plectrum ${version}
