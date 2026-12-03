@@ -2,7 +2,7 @@
 
 - **Ticket:** `github #1` (https://github.com/michtesar/plectrum/issues/1)
 - **T-Shirt Size:** `M` (Token Cap: `20M`)
-- **Status:** `GATE-1-APPROVED`
+- **Status:** `GATE-2-APPROVED`
 - **Owner / Approver:** Michael
 - **Last Updated:** 2026-12-03
 
@@ -120,5 +120,5 @@ Agents MUST NOT implement, install, or refactor anything listed here without a n
 | Gate | Scope | Decision | Date |
 |---|---|---|---|
 | Gate 1 | PRD & Design (`REQ-*`, `NON-GOAL-*`) | Approved (variant B, NFR-004 ≤ 150 MB) | 2026-12-03 |
-| Gate 2 | Plan, Test Matrix, Security & Deploy (`SEC-*`) | Pending | — |
+| Gate 2 | Plan, Test Matrix, Security & Deploy (`SEC-*`) | Approved | 2026-12-03 |
 | Gate 3 | Final Scorecard, Verification Proof & Merge | Pending | — |
