@@ -74,7 +74,11 @@ export function toggleTrackSolo(mix: FileMixState, trackIndex: number): FileMixS
   };
 }
 
-export function setTrackVolume(mix: FileMixState, trackIndex: number, volume: number): FileMixState {
+export function setTrackVolume(
+  mix: FileMixState,
+  trackIndex: number,
+  volume: number,
+): FileMixState {
   const current = mix.tracks[trackIndex] ?? createDefaultTrackMix();
   return {
     ...mix,

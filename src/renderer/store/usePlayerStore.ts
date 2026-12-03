@@ -197,11 +197,9 @@ export const usePlayerStore = create<PlayerStoreState>((set) => ({
 
   setResolvedTheme: (resolvedTheme) => set({ resolvedTheme }),
 
-  setStaveMode: (staveMode) =>
-    set((state) => ({ view: { ...state.view, staveMode } })),
+  setStaveMode: (staveMode) => set((state) => ({ view: { ...state.view, staveMode } })),
 
-  setLayoutMode: (layoutMode) =>
-    set((state) => ({ view: { ...state.view, layoutMode } })),
+  setLayoutMode: (layoutMode) => set((state) => ({ view: { ...state.view, layoutMode } })),
 
   setZoom: (zoom) =>
     set((state) => ({
@@ -222,11 +220,9 @@ export const usePlayerStore = create<PlayerStoreState>((set) => ({
       },
     })),
 
-  resetZoom: () =>
-    set((state) => ({ view: { ...state.view, zoom: DEFAULT_ZOOM_PERCENT } })),
+  resetZoom: () => set((state) => ({ view: { ...state.view, zoom: DEFAULT_ZOOM_PERCENT } })),
 
-  setThemeChoice: (theme) =>
-    set((state) => ({ view: { ...state.view, theme } })),
+  setThemeChoice: (theme) => set((state) => ({ view: { ...state.view, theme } })),
 
   setSelectedTrackIndex: (selectedTrackIndex) =>
     set((state) => ({ view: { ...state.view, selectedTrackIndex } })),
@@ -322,30 +318,24 @@ export const usePlayerStore = create<PlayerStoreState>((set) => ({
 
   setSpeedPercent: (percent) => set({ speedPercent: clampSpeedPercent(percent) }),
 
-  stepSpeed: (dir) =>
-    set((state) => ({ speedPercent: stepSpeedPercent(state.speedPercent, dir) })),
+  stepSpeed: (dir) => set((state) => ({ speedPercent: stepSpeedPercent(state.speedPercent, dir) })),
 
-  toggleMetronome: () =>
-    set((state) => ({ metronomeEnabled: !state.metronomeEnabled })),
+  toggleMetronome: () => set((state) => ({ metronomeEnabled: !state.metronomeEnabled })),
 
-  cycleCountIn: () =>
-    set((state) => ({ countInBars: cycleCountInBars(state.countInBars) })),
+  cycleCountIn: () => set((state) => ({ countInBars: cycleCountInBars(state.countInBars) })),
 
   setCountInBars: (countInBars) => set({ countInBars }),
 
   setCountInIndicator: (countInIndicator) => set({ countInIndicator }),
 
-  toggleMute: (trackIndex) =>
-    set((state) => ({ mix: applyTrackMute(state.mix, trackIndex) })),
+  toggleMute: (trackIndex) => set((state) => ({ mix: applyTrackMute(state.mix, trackIndex) })),
 
-  toggleSolo: (trackIndex) =>
-    set((state) => ({ mix: applyTrackSolo(state.mix, trackIndex) })),
+  toggleSolo: (trackIndex) => set((state) => ({ mix: applyTrackSolo(state.mix, trackIndex) })),
 
   setTrackVolume: (trackIndex, volume) =>
     set((state) => ({ mix: applyTrackVolume(state.mix, trackIndex, volume) })),
 
-  setMasterVolume: (volume) =>
-    set((state) => ({ mix: applyMasterVolume(state.mix, volume) })),
+  setMasterVolume: (volume) => set((state) => ({ mix: applyMasterVolume(state.mix, volume) })),
 
   setLoopRange: (loopRange, enableIfSet = false) =>
     set((state) => ({

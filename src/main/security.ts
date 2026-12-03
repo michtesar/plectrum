@@ -38,13 +38,17 @@ export function buildContentSecurityPolicy(isDev: boolean): string {
   ].join('; ');
 }
 
-export function isAllowedRendererUrl(rawUrl: string, isDev: boolean, devServerUrl?: string): boolean {
+export function isAllowedRendererUrl(
+  rawUrl: string,
+  isDev: boolean,
+  devServerUrl?: string,
+): boolean {
   try {
     const parsed = new URL(rawUrl);
     if (parsed.protocol === 'blob:' || parsed.protocol === 'data:') {
       return true;
     }
-    if (parsed.origin === APP_ORIGIN) {
+    if (parsed.protocol === `${APP_PROTOCOL}:` && parsed.hostname === APP_HOST) {
       return true;
     }
     if (isDev && devServerUrl) {

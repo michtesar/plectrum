@@ -135,11 +135,7 @@ export function MixerSidebar({
       <div className="sound-card" data-testid="sidebar-sound-card">
         <strong>{activeSoundLabel}</strong>
         <span>{soundMeta}</span>
-        <button
-          type="button"
-          className="link-btn"
-          onClick={() => openModal('settings', 'sound')}
-        >
+        <button type="button" className="link-btn" onClick={() => openModal('settings', 'sound')}>
           {soundSettings.defaultPackInstalled
             ? t('mixer.manageSounds')
             : t('mixer.downloadDefault')}

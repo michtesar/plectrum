@@ -15,7 +15,10 @@ export function normalizeLoopRange(
   };
 }
 
-export function clampLoopRangeToScore(range: LoopRange | null, totalBars: number): LoopRange | null {
+export function clampLoopRangeToScore(
+  range: LoopRange | null,
+  totalBars: number,
+): LoopRange | null {
   if (!range || totalBars <= 0) return null;
   return normalizeLoopRange(range.startBar, range.endBar, totalBars);
 }

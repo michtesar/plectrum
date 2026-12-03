@@ -68,7 +68,8 @@ export const en = {
   'score.loading': 'Rendering score…',
 
   'empty.heading': 'Open a Guitar Pro Score',
-  'empty.subtitle': 'Drop a .gp, .gpx, .gp5, .gp4, or .gp3 file anywhere in this window, or choose one from disk.',
+  'empty.subtitle':
+    'Drop a .gp, .gpx, .gp5, .gp4, or .gp3 file anywhere in this window, or choose one from disk.',
   'empty.openButton': 'Open Score…',
   'empty.formatsNote': 'Supported formats: .gp3, .gp4, .gp5, .gpx, .gp · 100% offline',
   'empty.recentHeading': 'Recent Scores',
@@ -83,10 +84,12 @@ export const en = {
   'error.heading': 'Unable to Open Score',
   'error.openAnother': 'Open Another File…',
   'error.backToLibrary': 'Back to Library',
-  'error.parseFailed': 'The file could not be parsed as a valid Guitar Pro score. It may be corrupted or use an unsupported structure.',
+  'error.parseFailed':
+    'The file could not be parsed as a valid Guitar Pro score. It may be corrupted or use an unsupported structure.',
 
   'firstRun.title': 'High-Quality Sound Pack Available',
-  'firstRun.body': 'Playback already works offline using the bundled SONiVOX SoundFont. Download the verified default SoundFont pack for richer guitars, bass, and drums, or import your own .sf2 / .sf3 in Settings.',
+  'firstRun.body':
+    'Playback already works offline using the bundled SONiVOX SoundFont. Download the verified default SoundFont pack for richer guitars, bass, and drums, or import your own .sf2 / .sf3 in Settings.',
   'firstRun.download': 'Download Sound Pack',
   'firstRun.resume': 'Resume Download',
   'firstRun.retry': 'Retry Download',

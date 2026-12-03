@@ -89,12 +89,7 @@ export interface OpenedScoreFile {
 }
 
 export type SoundPackDownloadPhase =
-  | 'idle'
-  | 'downloading'
-  | 'verifying'
-  | 'installed'
-  | 'cancelled'
-  | 'error';
+  'idle' | 'downloading' | 'verifying' | 'installed' | 'cancelled' | 'error';
 
 export interface SoundPackDownloadProgress {
   phase: SoundPackDownloadPhase;

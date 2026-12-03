@@ -3,10 +3,7 @@ import type { TranslationKey } from './en';
 
 export type { TranslationKey };
 
-export function t(
-  key: TranslationKey,
-  params?: Record<string, string | number>,
-): string {
+export function t(key: TranslationKey, params?: Record<string, string | number>): string {
   const template: string = en[key];
   if (!params) return template;
   return template.replace(/\{(\w+)\}/g, (_match, token: string) => {

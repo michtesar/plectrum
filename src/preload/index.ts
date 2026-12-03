@@ -1,6 +1,6 @@
 import { contextBridge, ipcRenderer, webUtils } from 'electron';
 import type { IpcRendererEvent } from 'electron';
-import { IPC_CHANNELS } from '../shared/ipc';
+import { IPC_CHANNELS } from '../shared/channels';
 import type {
   AppInfo,
   AppSettingsV1,
@@ -66,7 +66,9 @@ export interface PlectrumBridgeApi {
   events: {
     onMenuCommand: (listener: (command: MenuCommand) => void) => () => void;
     onOpenFilePath: (listener: (filePath: string) => void) => () => void;
-    onSoundDownloadProgress: (listener: (progress: SoundPackDownloadProgress) => void) => () => void;
+    onSoundDownloadProgress: (
+      listener: (progress: SoundPackDownloadProgress) => void,
+    ) => () => void;
   };
 }
 
@@ -131,8 +133,7 @@ const api: PlectrumBridgeApi = {
       const wrapped = (_event: IpcRendererEvent, progress: SoundPackDownloadProgress): void =>
         listener(progress);
       ipcRenderer.on(IPC_CHANNELS.EVENTS_SOUND_DOWNLOAD_PROGRESS, wrapped);
-      return () =>
-        ipcRenderer.removeListener(IPC_CHANNELS.EVENTS_SOUND_DOWNLOAD_PROGRESS, wrapped);
+      return () => ipcRenderer.removeListener(IPC_CHANNELS.EVENTS_SOUND_DOWNLOAD_PROGRESS, wrapped);
     },
   },
 };

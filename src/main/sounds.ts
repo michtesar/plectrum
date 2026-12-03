@@ -3,10 +3,7 @@ import fs from 'node:fs';
 import http from 'node:http';
 import https from 'node:https';
 import path from 'node:path';
-import {
-  MAX_SOUNDFONT_FILE_BYTES,
-  SUPPORTED_SOUNDFONT_EXTENSIONS,
-} from '../shared/constants';
+import { MAX_SOUNDFONT_FILE_BYTES, SUPPORTED_SOUNDFONT_EXTENSIONS } from '../shared/constants';
 import { DEFAULT_SOUNDPACK_CONFIG } from '../shared/soundpack-config';
 import { validateSoundFontBytes } from '../shared/soundfont-validate';
 import type {
@@ -285,7 +282,13 @@ export class SoundManager {
     });
 
     try {
-      await this.streamToPartFile(pinnedUrl, pinnedUrl.hostname, partPath, existingBytes, controller);
+      await this.streamToPartFile(
+        pinnedUrl,
+        pinnedUrl.hostname,
+        partPath,
+        existingBytes,
+        controller,
+      );
 
       this.emitProgress({
         phase: 'verifying',
@@ -398,89 +401,85 @@ export class SoundManager {
         headers['Range'] = `bytes=${existingBytes}-`;
       }
 
-      const req = transport.get(
-        targetUrl,
-        { headers, signal: controller.signal },
-        (res) => {
-          const status = res.statusCode ?? 0;
-          if (status >= 300 && status < 400 && res.headers.location) {
-            res.resume();
-            if (redirectsRemaining <= 0) {
-              reject(new Error('Too many redirects'));
-              return;
-            }
-            try {
-              const nextUrl = this.validateDownloadUrl(
-                new URL(res.headers.location, targetUrl).toString(),
-                pinnedHost,
-              );
-              this.streamToPartFile(
-                nextUrl,
-                pinnedHost,
-                partPath,
-                existingBytes,
-                controller,
-                redirectsRemaining - 1,
-              )
-                .then(resolve)
-                .catch(reject);
-            } catch (redirectErr) {
-              reject(redirectErr);
-            }
+      const req = transport.get(targetUrl, { headers, signal: controller.signal }, (res) => {
+        const status = res.statusCode ?? 0;
+        if (status >= 300 && status < 400 && res.headers.location) {
+          res.resume();
+          if (redirectsRemaining <= 0) {
+            reject(new Error('Too many redirects'));
             return;
           }
+          try {
+            const nextUrl = this.validateDownloadUrl(
+              new URL(res.headers.location, targetUrl).toString(),
+              pinnedHost,
+            );
+            this.streamToPartFile(
+              nextUrl,
+              pinnedHost,
+              partPath,
+              existingBytes,
+              controller,
+              redirectsRemaining - 1,
+            )
+              .then(resolve)
+              .catch(reject);
+          } catch (redirectErr) {
+            reject(redirectErr);
+          }
+          return;
+        }
 
-          if (status !== 200 && status !== 206) {
-            res.resume();
-            reject(new Error(`Server responded with HTTP ${status}`));
+        if (status !== 200 && status !== 206) {
+          res.resume();
+          reject(new Error(`Server responded with HTTP ${status}`));
+          return;
+        }
+
+        const appendMode = status === 206 && existingBytes > 0;
+        let downloaded = appendMode ? existingBytes : 0;
+
+        const writeStream = fs.createWriteStream(partPath, {
+          flags: appendMode ? 'a' : 'w',
+        });
+
+        let settled = false;
+        const fail = (error: Error): void => {
+          if (settled) return;
+          settled = true;
+          res.destroy();
+          writeStream.destroy();
+          reject(error);
+        };
+
+        res.on('data', (chunk: Buffer) => {
+          downloaded += chunk.byteLength;
+          if (downloaded > expectedSize) {
+            fail(new Error('Download exceeded expected file size'));
             return;
           }
-
-          const appendMode = status === 206 && existingBytes > 0;
-          let downloaded = appendMode ? existingBytes : 0;
-
-          const writeStream = fs.createWriteStream(partPath, {
-            flags: appendMode ? 'a' : 'w',
+          this.emitProgress({
+            phase: 'downloading',
+            downloadedBytes: downloaded,
+            totalBytes: expectedSize,
           });
+        });
 
-          let settled = false;
-          const fail = (error: Error): void => {
-            if (settled) return;
-            settled = true;
-            res.destroy();
-            writeStream.destroy();
-            reject(error);
-          };
+        res.on('error', (err) => fail(err));
+        res.on('aborted', () => fail(new Error('Connection aborted before completion')));
+        writeStream.on('error', (err) => fail(err));
+        writeStream.on('finish', () => {
+          if (settled) return;
+          if (!res.complete) {
+            fail(new Error('Download truncated before response completed'));
+            return;
+          }
+          settled = true;
+          resolve();
+        });
 
-          res.on('data', (chunk: Buffer) => {
-            downloaded += chunk.byteLength;
-            if (downloaded > expectedSize) {
-              fail(new Error('Download exceeded expected file size'));
-              return;
-            }
-            this.emitProgress({
-              phase: 'downloading',
-              downloadedBytes: downloaded,
-              totalBytes: expectedSize,
-            });
-          });
-
-          res.on('error', (err) => fail(err));
-          res.on('aborted', () => fail(new Error('Connection aborted before completion')));
-          writeStream.on('error', (err) => fail(err));
-          writeStream.on('finish', () => {
-            if (settled) return;
-            if (!res.complete) {
-              fail(new Error('Download truncated before response completed'));
-              return;
-            }
-            settled = true;
-            resolve();
-          });
-
-          res.pipe(writeStream);
-        },
-      );
+        res.pipe(writeStream);
+      });
 
       req.on('error', (err) => reject(err));
     });

@@ -149,7 +149,10 @@ input:focus-visible,
   color: var(--muted);
   font-size: 12px;
   cursor: pointer;
-  transition: border-color 120ms ease, color 120ms ease, background 120ms ease;
+  transition:
+    border-color 120ms ease,
+    color 120ms ease,
+    background 120ms ease;
 }
 
 .icon-btn:hover:not(:disabled) {
@@ -209,7 +212,10 @@ input:focus-visible,
   place-items: center;
   cursor: pointer;
   flex-shrink: 0;
-  transition: transform 90ms ease, border-color 120ms ease, background 120ms ease;
+  transition:
+    transform 90ms ease,
+    border-color 120ms ease,
+    background 120ms ease;
 }
 
 .transport-btn:hover:not(:disabled) {
@@ -645,7 +651,10 @@ input:focus-visible,
   border: 1px solid transparent;
   background: transparent;
   cursor: pointer;
-  transition: background 120ms ease, border-color 120ms ease, opacity 120ms ease;
+  transition:
+    background 120ms ease,
+    border-color 120ms ease,
+    opacity 120ms ease;
 }
 
 .track-card:hover {

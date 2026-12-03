@@ -1,31 +1,6 @@
 import { z } from 'zod';
 import { MAX_ZOOM_PERCENT, MIN_ZOOM_PERCENT } from './constants';
-
-export const IPC_CHANNELS = {
-  FILES_OPEN_DIALOG: 'files:openDialog',
-  FILES_OPEN_RECENT: 'files:openRecent',
-  FILES_OPEN_DROPPED: 'files:openDropped',
-  FILES_RECORD_METADATA: 'files:recordMetadata',
-  FILES_SAVE_EXPORT: 'files:saveExport',
-  FILES_EXPORT_PDF: 'files:exportPdf',
-  FILES_PRINT: 'files:print',
-  SETTINGS_GET: 'settings:get',
-  SETTINGS_UPDATE_VIEW: 'settings:updateView',
-  SETTINGS_SAVE_FILE_MEMORY: 'settings:saveFileMemory',
-  SETTINGS_CLEAR_RECENTS: 'settings:clearRecents',
-  SOUNDS_GET_STATUS: 'sounds:getStatus',
-  SOUNDS_LOAD_ACTIVE: 'sounds:loadActive',
-  SOUNDS_START_DOWNLOAD: 'sounds:startDownload',
-  SOUNDS_CANCEL_DOWNLOAD: 'sounds:cancelDownload',
-  SOUNDS_DISMISS_FIRST_RUN: 'sounds:dismissFirstRun',
-  SOUNDS_IMPORT_DIALOG: 'sounds:importDialog',
-  SOUNDS_SELECT_SOURCE: 'sounds:selectSource',
-  SOUNDS_REMOVE_USER: 'sounds:removeUser',
-  APP_GET_INFO: 'app:getInfo',
-  EVENTS_MENU_COMMAND: 'events:menuCommand',
-  EVENTS_OPEN_FILE_PATH: 'events:openFilePath',
-  EVENTS_SOUND_DOWNLOAD_PROGRESS: 'events:soundDownloadProgress',
-} as const;
+export { IPC_CHANNELS } from './channels';
 
 export const openPathPayloadSchema = z.object({
   path: z.string().min(1).max(4096),

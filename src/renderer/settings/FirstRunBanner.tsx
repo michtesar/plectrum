@@ -69,7 +69,13 @@ export function FirstRunBanner({
       </div>
 
       {isBusy && (
-        <div className="progress-bar-track" role="progressbar" aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100}>
+        <div
+          className="progress-bar-track"
+          role="progressbar"
+          aria-valuenow={percent}
+          aria-valuemin={0}
+          aria-valuemax={100}
+        >
           <div className="progress-bar-fill" style={{ width: `${percent}%` }} />
         </div>
       )}
