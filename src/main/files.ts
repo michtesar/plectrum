@@ -12,8 +12,9 @@ export function isSupportedScoreExtension(filePath: string): boolean {
 }
 
 export function sanitizeBaseFileName(input: string): string {
-  const cleaned = input
-    .replace(/[<>:"/\\|?*\u0000-\u001f]/g, '_')
+  const withoutControls = Array.from(input, (ch) => (ch.charCodeAt(0) < 32 ? '_' : ch)).join('');
+  const cleaned = withoutControls
+    .replace(/[<>:"/\\|?*]/g, '_')
     .replace(/\s+/g, ' ')
     .trim();
   return cleaned.length > 0 ? cleaned.slice(0, 120) : 'score';
@@ -132,7 +133,10 @@ export class ScoreFileManager {
       printBackground: true,
       pageSize: 'A4',
       margins: {
-        marginType: 'default',
+        top: 0.4,
+        bottom: 0.4,
+        left: 0.4,
+        right: 0.4,
       },
     });
     const targetPath = result.filePath;

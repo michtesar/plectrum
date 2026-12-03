@@ -19,7 +19,7 @@ const noHardcodedUiTextPlugin = {
           JSXText(node) {
             const cleaned = node.value.replace(/\s+/g, ' ').trim();
             if (!cleaned) return;
-            if (/^[\d\s%:/·•—–\-+×⟳▶■❚❚✓✕…().,!?]+$/.test(cleaned)) return;
+            if (/^[\d\s%:/·•—–\-\u2212+×⟳▶■❚❚✓✕…().,!?]+$/.test(cleaned)) return;
             context.report({
               node,
               message: `Hardcoded JSX text "${cleaned}" must be externalised through i18n t().`,
