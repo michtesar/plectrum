@@ -69,7 +69,7 @@ Agents MUST NOT implement, install, or refactor anything listed here without a n
 - **Components / Files (planned):** `src/main/{index,menu,files,sounds,settings,security}.ts`, `src/preload/index.ts`, `src/renderer/{app,score,transport,mixer,library,settings,i18n}/`, `resources/fallback.sf2`, `scripts/{fixtures,notices}.ts`, `docs/{specs,evidence}/`.
 - **Data / Storage:** JSON settings + library in Electron `userData`; SoundFont packs in `userData/sounds/`; no database.
 - **Test fixtures:** original, licence-clean `.gp`/`.gp5`/`.gpx` files generated from alphaTex (no copyrighted songs), plus deliberately corrupt files.
-- **Spikes before building (risk):** (1) confirm alphaTab's synth loads `.sf2` **and** `.sf3` at acceptable memory/latency in Electron; (2) WAV export path; (3) PDF via `printToPDF` of the print layout. Outcome may change `REQ-009/010/011` (reported at Gate 2).
+- **Spikes before building (risk):** (1) alphaTab documents `.sf2` and `.sf3` support since 1.4.0 and `loadSoundFont(..., append)` for layering (fallback + pack): confirmed on paper per [docs](https://alphatab.net/docs/reference/api/loadsoundfont); still measure memory/latency of the chosen pack in Electron; (2) WAV export path; (3) PDF via `printToPDF` of the print layout. Outcome may change `REQ-009/010/011` (reported at Gate 2).
 - **Work Breakdown (draft):**
   1. `[REQ-001, REQ-002]` Project scaffold, open file, render.
   2. `[REQ-003, REQ-004, REQ-007]` Transport, speed, metronome, count-in.
