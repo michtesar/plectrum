@@ -121,4 +121,5 @@ Agents MUST NOT implement, install, or refactor anything listed here without a n
 |---|---|---|---|
 | Gate 1 | PRD & Design (`REQ-*`, `NON-GOAL-*`) | Approved (variant B, NFR-004 ≤ 150 MB) | 2026-12-03 |
 | Gate 2 | Plan, Test Matrix, Security & Deploy (`SEC-*`) | Approved | 2026-12-03 |
+| Gate 2.5 | Implementation Decisions (PR #2 grill) | Approved: `app://plectrum/` read-only sandbox protocol; unified WebAudio click count-in for 1 & 2 bars (`REQ-007`); placeholder sound-pack config in v1 PR #2 with `REQ-015` follow-up PR; CI `npm audit --omit=dev`; runtime-only `THIRD_PARTY_NOTICES.md` | 2026-12-04 |
 | Gate 3 | Final Scorecard, Verification Proof & Merge | Pending | — |
